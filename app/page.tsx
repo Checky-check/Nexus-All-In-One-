@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import {
   Activity, AlarmClock, ArrowDownRight, ArrowRight, Bell, BookOpen,
   CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, CircleHelp,
@@ -80,7 +81,7 @@ export default function Home() {
       <section className="main-area">
         <header className="topbar">
           <div className="topbar-left"><button className="icon-button mobile-menu" onClick={() => setMobileNav(true)} aria-label="Open menu"><Menu size={19}/></button><div className="breadcrumb">Workspace <span>/</span> <b>{active}</b></div></div>
-          <div className="topbar-actions"><div className="date-chip"><CalendarDays size={15}/> Monday, 28 December</div><button className="icon-button" aria-label="Search"><Search size={18}/></button><button className="icon-button notification-button" aria-label="Notifications"><Bell size={18}/><i/></button><button className="theme-toggle" onClick={() => setDark(v => !v)} aria-label="Switch theme">{dark ? <Sun size={17}/> : <Moon size={17}/>}<span>{dark ? "Light" : "Dark"}</span></button></div>
+          <div className="topbar-actions"><div className="date-chip"><CalendarDays size={15}/> Monday, 28 December</div><button className="icon-button" aria-label="Search"><Search size={18}/></button><button className="icon-button notification-button" aria-label="Notifications"><Bell size={18}/><i/></button><Link href="/login" className="signin-link">Sign in <ArrowRight size={13}/></Link><button className="theme-toggle" onClick={() => setDark(v => !v)} aria-label="Switch theme">{dark ? <Sun size={17}/> : <Moon size={17}/>}<span>{dark ? "Light" : "Dark"}</span></button></div>
         </header>
 
         <div className="content">
