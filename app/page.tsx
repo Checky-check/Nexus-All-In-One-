@@ -34,6 +34,17 @@ export default function Home() {
   const [newTask, setNewTask] = useState("");
   const [mobileNav, setMobileNav] = useState(false);
   const [monthOffset, setMonthOffset] = useState(0);
+  const [now, setNow] = useState(new Date());
+  const [worldCities, setWorldCities] = useState(["Europe/London", "America/New_York", "Asia/Tokyo"]);
+  const [clockFormat, setClockFormat] = useState("24-hour");
+  const [showSeconds, setShowSeconds] = useState(true);
+  const [clockSettingsOpen, setClockSettingsOpen] = useState(false);
+  const [taskView, setTaskView] = useState("Today");
+  const [taskCategory, setTaskCategory] = useState("All");
+  const [dontList, setDontList] = useState(["Avoid multitasking", "Keep the phone away during focus sessions"]);
+  const [newDontItem, setNewDontItem] = useState("");
+
+  useEffect(() => { const id = window.setInterval(() => setNow(new Date()), 1000); return () => window.clearInterval(id); }, []);
 
   useEffect(() => {
     if (!running) return;
@@ -108,7 +119,7 @@ export default function Home() {
 
             <article className="panel calendar-panel"><div className="panel-heading"><div><div className="eyebrow">KEEP YOUR BEARINGS</div><h3>Calendar</h3></div><div className="calendar-arrows"><button onClick={()=>setMonthOffset(v=>v-1)} aria-label="Previous month"><ChevronLeft size={16}/></button><button onClick={()=>setMonthOffset(v=>v+1)} aria-label="Next month"><ChevronRight size={16}/></button></div></div><div className="calendar-month">{monthName}</div><div className="calendar-grid">{["S","M","T","W","T","F","S"].map((d,i)=><span className="weekday" key={i}>{d}</span>)}{Array.from({length:firstDay},(_,i)=><span key={"blank"+i}/>)}{Array.from({length:daysInMonth},(_,i)=><button key={i} className={i+1===28&&monthOffset===0?"today":""}>{i+1}</button>)}</div><button className="panel-link">Open full calendar <ArrowRight size={14}/></button></article>
 
-            <article className="panel notes-panel"><div className="panel-heading"><div><div className="eyebrow">THOUGHTS, CAPTURED</div><h3>Quick notes</h3></div><button className="round-add"><Plus size={17}/></button></div><div className="note-card"><div className="note-pin"/><span className="note-tag">IDEA · PERSONAL</span><p>Small, consistent actions compound into extraordinary outcomes.</p><small>Saved just now</small></div><button className="panel-link">Open notes <ArrowRight size={14}/></button></article>
+            <article className="panel world-clock-panel"><div className="panel-heading"><div><div className="eyebrow">TIME, AT A GLANCE</div><h3>World clock</h3></div><button className="subtle-icon" onClick={()=>setClockSettingsOpen(v=>!v)} aria-label="Clock settings"><Settings2 size={17}/></button></div><div className="local-clock-row"><div><span className="clock-city">LOCAL · INDIA</span><strong>{now.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",...(showSeconds?{second:"2-digit"}:{}),hour12:clockFormat==="12-hour"})}</strong><small>{now.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"short"})}</small></div><span className="clock-zone">IST · UTC+5:30</span></div>{worldCities.map(zone=><div className="world-city-row" key={zone}><span>{zone.split("/").pop()?.replaceAll("_"," ")}</span><b>{new Intl.DateTimeFormat("en-GB",{timeZone:zone,hour:"2-digit",minute:"2-digit",...(showSeconds?{second:"2-digit"}:{}),hour12:clockFormat==="12-hour"}).format(now)}</b><button onClick={()=>setWorldCities(v=>v.filter(z=>z!==zone))} aria-label="Remove city">×</button></div>)}{clockSettingsOpen&&<div className="clock-settings"><label>Time format<select value={clockFormat} onChange={e=>setClockFormat(e.target.value)}><option value="24-hour">24-hour</option><option value="12-hour">12-hour</option></select></label><label><input type="checkbox" checked={showSeconds} onChange={e=>setShowSeconds(e.target.checked)}/> Show seconds</label><select defaultValue="" onChange={e=>{if(e.target.value&&!worldCities.includes(e.target.value))setWorldCities(v=>[...v,e.target.value]);e.target.value="";}}><option value="" disabled>Add city…</option><option value="Asia/Dubai">Dubai</option><option value="Europe/Paris">Paris</option><option value="Asia/Singapore">Singapore</option><option value="Australia/Sydney">Sydney</option><option value="America/Los_Angeles">Los Angeles</option></select></div>}</article><article className="panel notes-panel"><div className="panel-heading"><div><div className="eyebrow">THOUGHTS, CAPTURED</div><h3>Quick notes</h3></div><button className="round-add"><Plus size={17}/></button></div><div className="note-card"><div className="note-pin"/><span className="note-tag">IDEA · PERSONAL</span><p>Small, consistent actions compound into extraordinary outcomes.</p><small>Saved just now</small></div><button className="panel-link">Open notes <ArrowRight size={14}/></button></article>
           </div>
 
           <footer className="footer"><span>Ｎ NEXUS <i>·</i> YOUR SPACE, YOUR PACE</span><span><ShieldCheck size={13}/> A calmer way to move forward</span></footer>
