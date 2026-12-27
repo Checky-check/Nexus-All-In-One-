@@ -157,3 +157,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{
 .dont-add-mini button{background:var(--accent-strong);color:#111316;border:0;border-radius:5px;padding:0 10px;font-size:10px}
 .task-row .task-info{min-width:0}
 @media(max-width:760px){.flip-unit{width:70px}.flip-unit strong{height:68px;font-size:36px}.local-clock-row strong{font-size:24px}}
+
+.flip-unit strong{animation:flip-in .32s cubic-bezier(.2,.75,.25,1) both;transform-origin:50% 50%}
+@keyframes flip-in{0%{transform:rotateX(-72deg);filter:brightness(1.35)}55%{transform:rotateX(12deg)}100%{transform:rotateX(0);filter:brightness(1)}}
+@media(prefers-reduced-motion:reduce){.flip-unit strong,.flip-separator{animation:none!important}}
