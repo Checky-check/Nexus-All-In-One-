@@ -122,3 +122,38 @@ button:focus-visible,a:focus-visible,input:focus-visible{
   .hero-seal{animation:seal-drift 12s ease-in-out infinite alternate}
   @keyframes seal-drift{from{transform:translateY(-2px) rotate(-1deg)}to{transform:translateY(3px) rotate(1deg)}}
 }
+
+
+/* NEXUS clock + task workspace refinements */
+.flip-clock-display{display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 0 14px;perspective:700px}
+.flip-unit{width:78px;display:flex;flex-direction:column;align-items:center;gap:7px}
+.flip-unit strong{position:relative;display:grid;place-items:center;width:100%;height:76px;border:1px solid #3b424b;border-radius:9px;background:linear-gradient(180deg,#252b32 0%,#171b20 49%,#111418 50%,#1b2026 100%);color:#e0e4e9;font:600 42px 'DM Mono',monospace;letter-spacing:-.06em;text-shadow:0 1px 0 #fff2;box-shadow:0 8px 22px #0005,inset 0 1px #ffffff12;overflow:hidden}
+.flip-unit strong:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#080a0d;box-shadow:0 1px #ffffff12}
+.flip-unit small{font:8px 'DM Mono',monospace;letter-spacing:.18em;color:var(--muted)}
+.flip-separator{font:500 34px 'DM Mono',monospace;color:var(--accent);padding-bottom:19px;animation:flip-colon 1s steps(2,end) infinite}
+@keyframes flip-colon{50%{opacity:.35}}
+.clock-live-dot{font:8px 'DM Mono',monospace;letter-spacing:.15em;color:#aeb5bf}
+.clock-live-dot:before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:#aeb5bf;box-shadow:0 0 10px #aeb5bf77}
+.world-clock-panel{grid-column:span 1}
+.local-clock-row{display:flex;align-items:center;justify-content:space-between;padding:12px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(130deg,var(--surface-2),transparent);margin-bottom:9px}
+.local-clock-row>div{display:flex;flex-direction:column;gap:4px}
+.clock-city{font:8px 'DM Mono',monospace;letter-spacing:.14em;color:var(--accent)}
+.local-clock-row strong{font:600 27px 'DM Mono',monospace;letter-spacing:-.06em}
+.local-clock-row small,.clock-zone{font-size:9px;color:var(--muted)}
+.world-city-row{display:flex;align-items:center;justify-content:space-between;padding:9px 3px;border-bottom:1px solid var(--line-soft);font-size:10px;color:var(--muted)}
+.world-city-row b{font:500 12px 'DM Mono',monospace;color:var(--text)}
+.world-city-row button,.dont-list-mini button{border:0;background:transparent;color:var(--faint);font-size:16px}
+.clock-settings{display:grid;gap:9px;margin-top:12px;padding:11px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px}
+.clock-settings label{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--muted)}
+.clock-settings select,.clock-settings>select{max-width:150px;background:var(--surface);border:1px solid var(--line);border-radius:5px;color:var(--text);padding:6px;font:10px var(--font-body)}
+.clock-settings input{accent-color:#aeb5bf}
+.task-view-tabs,.task-category-tabs{display:flex;gap:5px;flex-wrap:wrap;margin:-5px 0 12px}
+.task-tab,.category-tab{border:1px solid transparent;border-radius:6px;padding:6px 8px;background:transparent;color:var(--muted);font-size:9px}
+.task-tab.active,.category-tab.active{background:var(--accent-wash);border-color:var(--line);color:var(--accent-strong)}
+.dont-list-mini{border:1px solid var(--line);border-radius:8px;padding:9px;background:var(--surface-2)}
+.dont-list-mini>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 3px;border-bottom:1px solid var(--line-soft);font-size:10px;color:var(--text)}
+.dont-add-mini{display:flex;gap:6px;margin-top:9px}
+.dont-add-mini input{min-width:0;flex:1;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:8px;color:var(--text);font:10px var(--font-body)}
+.dont-add-mini button{background:var(--accent-strong);color:#111316;border:0;border-radius:5px;padding:0 10px;font-size:10px}
+.task-row .task-info{min-width:0}
+@media(max-width:760px){.flip-unit{width:70px}.flip-unit strong{height:68px;font-size:36px}.local-clock-row strong{font-size:24px}}
