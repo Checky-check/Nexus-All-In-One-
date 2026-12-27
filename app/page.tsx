@@ -59,6 +59,19 @@ export default function Home() {
 
 
   useEffect(() => { const id = window.setInterval(() => setNow(new Date()), 1000); return () => window.clearInterval(id); }, []);
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setShowAddTask(false);
+        setShowNoteModal(false);
+        setMobileNav(false);
+        setClockSettingsOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
 
   useEffect(() => {
     if (!running) return;
