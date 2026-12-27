@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { ArrowLeft, ArrowUpRight, ShieldCheck, Sparkles } from "lucide-react";
 import Link from "next/link";
@@ -9,7 +8,8 @@ import Link from "next/link";
 export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
-  const searchParams = useSearchParams();
+  const [authError, setAuthError] = useState(false);
+  useEffect(() => { setAuthError(new URLSearchParams(window.location.search).has("error")); }, []);
 
   async function signInWithGoogle() {
     setLoading(true);
@@ -49,7 +49,7 @@ export default function LoginPage() {
           <span className="google-g">G</span>{loading ? "Connecting…" : "Continue with Google"}<ArrowUpRight size={16}/>
         </button>
         {message && <p className="login-message" role="alert">{message}</p>}
-        {searchParams.get("error") && <p className="login-message" role="alert">Sign-in could not be completed. Please try again.</p>}
+        {authError && <p className="login-message" role="alert">Sign-in could not be completed. Please try again.</p>}
         <div className="login-security"><ShieldCheck size={14}/><span>Your workspace is private to your account.</span></div>
       </section>
       <footer className="login-footer"><span>Ｎ NEXUS · BUILT FOR INTENTION</span><Link href="/"><ArrowLeft size={13}/> Back to preview</Link></footer>
