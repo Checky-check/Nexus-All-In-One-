@@ -11,12 +11,12 @@ import {
   TrendingUp, Trophy, X
 } from "lucide-react";
 
-type Task = { id: number; title: string; category: string; time: string; done: boolean; priority: "High" | "Medium" | "Low" };
+type Task = { id: number; title: string; category: string; project: string; section: string; time: string; due: string; done: boolean; priority: "High" | "Medium" | "Low"; recurrence: "Never" | "Daily" | "Weekdays" | "Weekly" | "Monthly"; dependsOn: number | null };
 
 const initialTasks: Task[] = [
-  { id: 1, title: "Revise electromagnetic induction", category: "Physics", time: "09:30 AM", done: false, priority: "High" },
-  { id: 2, title: "Complete calculus problem set", category: "Mathematics", time: "11:00 AM", done: false, priority: "Medium" },
-  { id: 3, title: "Read today's history notes", category: "Personal", time: "02:00 PM", done: true, priority: "Low" }
+  { id: 1, title: "Revise electromagnetic induction", category: "Study", project: "Physics", section: "Next actions", time: "09:30 AM", due: "Today", done: false, priority: "High", recurrence: "Never", dependsOn: null },
+  { id: 2, title: "Complete calculus problem set", category: "Study", project: "Mathematics", section: "Next actions", time: "11:00 AM", due: "Today", done: false, priority: "Medium", recurrence: "Weekly", dependsOn: 1 },
+  { id: 3, title: "Read history notes", category: "Personal", project: "Personal", section: "Next actions", time: "02:00 PM", due: "Today", done: true, priority: "Low", recurrence: "Never", dependsOn: null }
 ];
 
 const navGroups = [
@@ -43,6 +43,15 @@ export default function Home() {
   const [taskCategory, setTaskCategory] = useState("All");
   const [dontList, setDontList] = useState(["Avoid multitasking", "Keep the phone away during focus sessions"]);
   const [newDontItem, setNewDontItem] = useState("");
+  const [projects, setProjects] = useState(["Inbox", "Personal", "Physics", "Mathematics", "Work"]);
+  const [selectedProject, setSelectedProject] = useState("Inbox");
+  const [draggedTaskId, setDraggedTaskId] = useState<number | null>(null);
+  const [newTaskProject, setNewTaskProject] = useState("Personal");
+  const [newTaskPriority, setNewTaskPriority] = useState<Task["priority"]>("Medium");
+  const [newTaskDue, setNewTaskDue] = useState("Today");
+  const [newTaskRecurrence, setNewTaskRecurrence] = useState<Task["recurrence"]>("Never");
+  const [newTaskDependency, setNewTaskDependency] = useState<number | null>(null);
+
 
   useEffect(() => { const id = window.setInterval(() => setNow(new Date()), 1000); return () => window.clearInterval(id); }, []);
 
@@ -66,10 +75,30 @@ export default function Home() {
   const firstDay = new Date(monthDate.getFullYear(), monthDate.getMonth(), 1).getDay();
   const addTask = () => {
     if (!newTask.trim()) return;
-    setTasks(current => [...current, { id: Date.now(), title: newTask.trim(), category: "Personal", time: "Anytime", done: false, priority: "Medium" }]);
+    setTasks(current => [...current, { id: Date.now(), title: newTask.trim(), category: newTaskProject === "Personal" ? "Personal" : "Study", project: newTaskProject, section: "Next actions", time: "Anytime", due: newTaskDue, done: false, priority: newTaskPriority, recurrence: newTaskRecurrence, dependsOn: newTaskDependency }]);
     setNewTask("");
+    setNewTaskProject("Personal");
+    setNewTaskPriority("Medium");
+    setNewTaskDue("Today");
+    setNewTaskRecurrence("Never");
+    setNewTaskDependency(null);
     setShowAddTask(false);
   };
+
+  const reorderTask = (targetId: number) => {
+    if (draggedTaskId === null || draggedTaskId === targetId) return;
+    setTasks(current => {
+      const from = current.findIndex(t => t.id === draggedTaskId);
+      const to = current.findIndex(t => t.id === targetId);
+      if (from < 0 || to < 0) return current;
+      const next = [...current];
+      const [moved] = next.splice(from, 1);
+      next.splice(to, 0, moved);
+      return next;
+    });
+    setDraggedTaskId(null);
+  };
+  const moveTaskToProject = (taskId: number, project: string) => setTasks(current => current.map(t => t.id === taskId ? { ...t, project, category: project === "Personal" ? "Personal" : "Study" } : t));
 
   return (
     <main className={dark ? "app-shell dark" : "app-shell light"}>
