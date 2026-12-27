@@ -27,8 +27,21 @@ The first interface includes:
 
 The initial data is demonstration data stored in the browser session. It is not synced or backed up.
 
+## Google sign-in setup
+The OAuth flow is scaffolded with Supabase Auth. To activate it:
+
+1. Create a Supabase project.
+2. In Supabase Authentication → Providers, enable Google.
+3. Create a Google OAuth client in Google Cloud Console.
+4. Add the Supabase callback URL shown in the Google provider setup to Google's Authorized redirect URIs.
+5. In Supabase URL Configuration, set the local site URL to `http://localhost:3000` and add your production URL when deployed.
+6. Copy the Supabase project URL and publishable/anon key into a local `.env.local` file using the names in `.env.example`.
+7. Add the same values to your hosting provider's environment settings for production.
+
+The app's callback route is `/auth/callback`. Never commit OAuth client secrets or Supabase service-role keys.
+
 ## Planned next
-1. Supabase project and Google OAuth authentication
+1. Finish authentication session handling and protected routes
 2. Persistent user data and row-level security
 3. Full tasks, notes and calendar modules
 4. Configurable widgets and dashboard layout
